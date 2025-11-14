@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Notifications - MSE Portal{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h1 class="h4 mb-3">Notifications & Circulars</h1>
+    <p class="text-muted">Stay informed about the latest updates and government circulars for Micro and Small Enterprises.</p>
+    <ul class="list-group mt-3">
+      {% for n in notifications %}
+        <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-start">
+          <div>
+            <div class="fw-bold">{{ n.title }}</div>
+            <small class="text-muted">{{ n.created_at|date:"M d, Y" }}</small>
+            <div class="mt-1">{{ n.body }}</div>
+          </div>
+          {% if n.attachment %}
+            <a href="{{ n.attachment.url }}" class="btn btn-sm btn-outline-primary">Download</a>
+          {% endif %}
+        </li>
+      {% empty %}
+        <li class="list-group-item text-muted">No notifications.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}
+
+

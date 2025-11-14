@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Analytics - MSE Portal{% endblock %}
+{% block content %}
+<h1>Admin Analytics</h1>
+<div class="row mt-3">
+  <div class="col-md-2"><div class="card"><div class="card-body text-center"><div class="h6">Users</div><div class="display-6">{{ total_users }}</div></div></div></div>
+  <div class="col-md-2"><div class="card"><div class="card-body text-center"><div class="h6">Applications</div><div class="display-6">{{ total_apps }}</div></div></div></div>
+  <div class="col-md-2"><div class="card"><div class="card-body text-center"><div class="h6">Renewals</div><div class="display-6">{{ total_renewals }}</div></div></div></div>
+  <div class="col-md-2"><div class="card"><div class="card-body text-center"><div class="h6 text-success">Approved</div><div class="display-6">{{ approvals }}</div></div></div></div>
+  <div class="col-md-2"><div class="card"><div class="card-body text-center"><div class="h6 text-warning">Pending</div><div class="display-6">{{ pending }}</div></div></div></div>
+  <div class="col-md-2"><div class="card"><div class="card-body text-center"><div class="h6 text-danger">Rejected</div><div class="display-6">{{ rejected }}</div></div></div></div>
+</div>
+<h3 class="mt-4">Recent Applications</h3>
+<table class="table table-sm table-striped">
+  <thead><tr><th>License #</th><th>User</th><th>Type</th><th>Status</th><th>Submitted</th></tr></thead>
+  <tbody>
+  {% for a in recent %}
+    <tr><td>{{ a.license_number }}</td><td>{{ a.applicant.username }}</td><td>{{ a.get_license_type_display }}</td><td>{{ a.get_status_display }}</td><td>{{ a.created_at|date:"M d, Y H:i" }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+
+

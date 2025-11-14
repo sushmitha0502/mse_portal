@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - MSE Portal{% endblock %}
+{% block content %}
+<h1 class="mb-4">Dashboard</h1>
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="info-tile text-center">
+      <div class="text-muted small text-uppercase">Total Applications</div>
+      <div class="display-6 fw-semibold">{{ total_apps }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="info-tile text-center">
+      <div class="text-muted small text-uppercase">Pending</div>
+      <div class="display-6 fw-semibold text-warning">{{ pending_apps }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="info-tile text-center">
+      <div class="text-muted small text-uppercase">Approved</div>
+      <div class="display-6 fw-semibold text-success">{{ approved_apps }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="info-tile text-center">
+      <div class="text-muted small text-uppercase">Rejected</div>
+      <div class="display-6 fw-semibold text-danger">{{ rejected_apps }}</div>
+    </div>
+  </div>
+</div>
+<div class="card mt-4">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h5 mb-0">Recent Applications</h2>
+      <a href="{% url 'licenses:list' %}" class="btn btn-outline-primary btn-sm">View All</a>
+    </div>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>License #</th>
+            <th>Application ID</th>
+            <th>Status</th>
+            <th>Expiry</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for a in recent_apps %}
+          <tr>
+            <td>{{ a.license_number }}</td>
+            <td>{{ a.application_id }}</td>
+            <td>
+              <span class="badge {% if a.status == 'APPROVED' %}bg-success{% elif a.status == 'REJECTED' %}bg-danger{% else %}bg-warning text-dark{% endif %}">
+                {{ a.get_status_display }}
+              </span>
+            </td>
+            <td>{{ a.expiry_date|date:"M d, Y" }}</td>
+            <td class="text-end">
+              <a href="{% url 'licenses:detail' a.pk %}" class="btn btn-sm btn-outline-secondary">View</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5" class="text-center text-muted py-4">No recent applications.</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

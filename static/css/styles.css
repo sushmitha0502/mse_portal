@@ -1,0 +1,107 @@
+body {
+  padding-bottom: 60px;
+  background: #f4f6fb;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+  box-shadow: 0 2px 12px rgba(13, 110, 253, 0.1);
+}
+
+.navbar-brand {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Hero section */
+.hero {
+  background: linear-gradient(135deg, #0d6efd, #6610f2);
+  color: #fff;
+  border-radius: 16px;
+  padding: 32px 24px;
+  box-shadow: 0 10px 30px rgba(13, 110, 253, 0.35);
+}
+.hero .btn-outline-light {
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #fff;
+}
+.hero .btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Feature cards */
+.feature-card {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+}
+
+/* Form tweaks */
+form .form-text.text-danger {
+  font-size: 0.9rem;
+}
+.form-control,
+.form-control:focus {
+  border-radius: 10px;
+  border-color: #cbd5f5;
+  box-shadow: none;
+}
+.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+.form-check-input:checked {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.card {
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+}
+.card .card-body h1.h4,
+.card .card-body h2.h5 {
+  margin-bottom: 0.75rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0d6efd, #4c8dff);
+  border: none;
+  border-radius: 12px;
+  padding: 10px 24px;
+  box-shadow: 0 8px 20px rgba(13, 110, 253, 0.25);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #0b5ed7, #3b7ae4);
+}
+.btn-outline-primary {
+  border-radius: 12px;
+}
+
+.table {
+  border-radius: 14px;
+  overflow: hidden;
+}
+.table thead {
+  background: #eff2fb;
+  color: #334155;
+}
+.table tbody tr:hover {
+  background: #f8faff;
+}
+
+.info-tile {
+  background: #f8faff;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.2);
+}
+
+

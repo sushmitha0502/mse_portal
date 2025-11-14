@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Contact - MSE Portal{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h1 class="h4 mb-3">Contact Support</h1>
+    <p class="text-muted">Have a query regarding your license? Fill in the form and our support team will reach out.</p>
+    <form method="post" class="mt-4">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+      {% for field in form %}
+        <div class="mb-3">
+          <label class="form-label">{{ field.label }}</label>
+          {{ field }}
+          {% for error in field.errors %}
+            <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+      <div class="d-flex justify-content-end">
+        <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+

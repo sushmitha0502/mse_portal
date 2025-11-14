@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}My Applications - MSE Portal{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h1>My Applications</h1>
+  <div>
+    <a class="btn btn-sm btn-primary" href="{% url 'licenses:apply' %}">Apply New</a>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'licenses:renew_lookup' %}">Renew</a>
+  </div>
+  </div>
+<table class="table table-striped table-hover shadow-sm mt-3">
+  <thead class="table-light">
+    <tr>
+      <th>Application ID</th>
+      <th>License #</th>
+      <th>Business Type</th>
+      <th>Status</th>
+      <th>Issue Date</th>
+      <th>Expiry Date</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for app in applications %}
+    <tr>
+      <td><a href="{% url 'licenses:detail' app.pk %}">{{ app.application_id }}</a></td>
+      <td>{{ app.license_number }}</td>
+      <td>{{ app.get_business_type_display }}</td>
+      <td>
+        <span class="badge {% if app.status == 'APPROVED' %}bg-success{% elif app.status == 'REJECTED' %}bg-danger{% else %}bg-warning text-dark{% endif %}">
+          {{ app.get_status_display }}
+        </span>
+      </td>
+      <td>{{ app.issue_date|date:"M d, Y" }}</td>
+      <td>{{ app.expiry_date|date:"M d, Y" }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6" class="text-center text-muted py-4">No applications yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+
+

@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home - MSE Portal{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="py-5 text-center">
+    <h1 class="display-5 fw-bold">MSE License & Registration Portal</h1>
+    <p class="lead mt-2">Apply for new licenses, renew existing ones, track status, and get official notifications.</p>
+    <div class="d-flex justify-content-center gap-2 mt-3">
+      {% if user.is_authenticated %}
+        <a class="btn btn-primary btn-lg" href="{% url 'dashboard:home' %}">Go to Dashboard</a>
+        <a class="btn btn-outline-light btn-lg" href="{% url 'licenses:apply' %}">Apply New License</a>
+      {% else %}
+        <a class="btn btn-primary btn-lg" href="{% url 'accounts:signup' %}">Register</a>
+        <a class="btn btn-outline-light btn-lg" href="{% url 'accounts:login' %}">Login</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="features mt-5">
+  <h2 class="h4 mb-3">Quick Actions</h2>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="feature-card card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Apply for License</h5>
+          <p class="card-text">Submit a new MSE license application. We auto-generate the license number, issue date, and expiry for you.</p>
+          <a href="{% url 'licenses:apply' %}" class="btn btn-primary">Apply</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="feature-card card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Renew License</h5>
+          <p class="card-text">Renew an existing license using your license number. Expiry is extended automatically for another year.</p>
+          <a href="{% url 'licenses:renew_lookup' %}" class="btn btn-primary">Renew</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="feature-card card h-100">
+        <div class="card-body">
+          <h5 class="card-title">My Applications</h5>
+          <p class="card-text">Track the status of your applications: Pending, Approved, or Rejected.</p>
+          <a href="{% url 'licenses:list' %}" class="btn btn-primary">View Applications</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="feature-card card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Notifications</h5>
+          <p class="card-text">Read latest circulars and official updates for MSEs.</p>
+          <a href="{% url 'notifications:list' %}" class="btn btn-outline-primary">View Notifications</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="feature-card card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Contact Support</h5>
+          <p class="card-text">Send us your queries. We’ll reach out to you via email.</p>
+          <a href="{% url 'contact:contact' %}" class="btn btn-outline-primary">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="feature-card card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Profile</h5>
+          <p class="card-text">Manage your MSE details and contact information.</p>
+          <a href="{% url 'accounts:profile' %}" class="btn btn-outline-primary">Edit Profile</a>
+        </div>
+      </div>
+    </div>
+    {% if user.is_staff %}
+    <div class="col-md-4">
+      <div class="feature-card card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Admin Analytics</h5>
+          <p class="card-text">View totals, approvals, renewals, and recent applications.</p>
+          <a href="{% url 'dashboard:analytics' %}" class="btn btn-danger">Open Analytics</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="feature-card card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Admin Panel</h5>
+          <p class="card-text">Approve or reject applications, manage users and notifications.</p>
+          <a href="/admin/" class="btn btn-danger">Open Admin</a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% if active_notifications %}
+  <section class="mt-5">
+    <h2 class="h4 mb-3">Latest Notifications</h2>
+    <ul class="list-group">
+      {% for n in active_notifications %}
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+          <div>
+            <div class="fw-bold">{{ n.title }}</div>
+            <small class="text-muted">{{ n.created_at|date:"M d, Y" }}</small>
+            <div>{{ n.body|truncatewords:20 }}</div>
+          </div>
+          {% if n.attachment %}
+            <a href="{{ n.attachment.url }}" class="btn btn-sm btn-outline-primary">Download</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+{% endblock %}
+
+

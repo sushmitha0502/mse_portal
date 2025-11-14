@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Application {{ application.application_id }}{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h1 class="h4">Application {{ application.application_id }}</h1>
+    <ul class="list-group">
+      <li class="list-group-item"><strong>License #:</strong> {{ application.license_number }}</li>
+      <li class="list-group-item"><strong>MSE Name:</strong> {{ application.mse_name }}</li>
+      <li class="list-group-item"><strong>Owner:</strong> {{ application.owner_name }}</li>
+      <li class="list-group-item"><strong>Business Type:</strong> {{ application.get_business_type_display }}</li>
+      <li class="list-group-item"><strong>Type:</strong> {{ application.get_license_type_display }}</li>
+      <li class="list-group-item"><strong>Status:</strong> {{ application.get_status_display }}</li>
+      <li class="list-group-item"><strong>Issue Date:</strong> {{ application.issue_date }}</li>
+      <li class="list-group-item"><strong>Expiry Date:</strong> {{ application.expiry_date }}</li>
+      <li class="list-group-item"><strong>Renewal:</strong> {% if application.is_renewal %}Yes{% else %}No{% endif %}</li>
+      {% if application.document %}
+      <li class="list-group-item"><a href="{{ application.document.url }}" class="btn btn-sm btn-outline-primary">Download Submitted Document</a></li>
+      {% endif %}
+      {% if application.certificate and application.status == 'APPROVED' %}
+      <li class="list-group-item"><a href="{{ application.certificate.url }}" class="btn btn-sm btn-success">Download License Certificate (PDF)</a></li>
+      {% endif %}
+      {% if application.remarks %}
+      <li class="list-group-item"><strong>Remarks:</strong> {{ application.remarks }}</li>
+      {% endif %}
+      <li class="list-group-item"><small class="text-muted">Submitted: {{ application.created_at|date:"M d, Y H:i" }}</small></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}
+
+

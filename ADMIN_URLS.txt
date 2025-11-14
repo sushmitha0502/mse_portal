@@ -1,0 +1,47 @@
+═══════════════════════════════════════════════════════════════
+ADMIN DASHBOARD URLs - QUICK REFERENCE
+═══════════════════════════════════════════════════════════════
+
+MAIN ADMIN LOGIN:
+http://127.0.0.1:8000/admin/
+
+═══════════════════════════════════════════════════════════════
+APPROVE/REJECT LICENSE APPLICATIONS:
+http://127.0.0.1:8000/admin/licenses/licenseapplication/
+═══════════════════════════════════════════════════════════════
+
+Login Credentials:
+- Username: admin
+- Password: admin123
+
+═══════════════════════════════════════════════════════════════
+OTHER ADMIN PAGES:
+═══════════════════════════════════════════════════════════════
+
+Users Management:
+http://127.0.0.1:8000/admin/auth/user/
+
+User Profiles:
+http://127.0.0.1:8000/admin/accounts/userprofile/
+
+Contact Messages:
+http://127.0.0.1:8000/admin/contact/contactmessage/
+
+Notifications:
+http://127.0.0.1:8000/admin/notifications/notification/
+
+═══════════════════════════════════════════════════════════════
+HOW TO APPROVE/REJECT:
+═══════════════════════════════════════════════════════════════
+
+1. Go to: http://127.0.0.1:8000/admin/licenses/licenseapplication/
+2. Select applications (check the boxes)
+3. Choose action from dropdown:
+   - "Approve selected license applications"
+   - "Reject selected license applications"
+   - "Mark selected applications as pending"
+4. Click "Go" button
+5. Done!
+
+═══════════════════════════════════════════════════════════════
+

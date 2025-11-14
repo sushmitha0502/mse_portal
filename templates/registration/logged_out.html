@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Logged out - MSE Portal{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body text-center">
+    <h1 class="h4 mb-3">You have been logged out</h1>
+    <p class="text-muted">Thank you for using the MSE License Portal. Come back soon!</p>
+    <a href="{% url 'accounts:login' %}" class="btn btn-primary btn-lg">Login Again</a>
+  </div>
+</div>
+{% endblock %}
+
+

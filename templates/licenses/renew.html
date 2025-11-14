@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Renew {{ existing.license_number }}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h1 class="h4 mb-3">Renew License {{ existing.license_number }}</h1>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="info-tile">
+                    <div class="text-muted small">Current Status</div>
+                    <div class="fw-semibold">{{ existing.get_status_display }}</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-tile">
+                    <div class="text-muted small">Current Expiry</div>
+                    <div class="fw-semibold">{{ existing.expiry_date|date:"M d, Y" }}</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-tile">
+                    <div class="text-muted small">New Expiry (after renewal)</div>
+                    <div class="fw-semibold text-success">{{ new_expiry|date:"M d, Y" }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h2 class="h5 mb-3">Upload Supporting Documents</h2>
+
+        <form method="post" enctype="multipart/form-data" class="mt-3">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small class="form-text text-muted">{{ field.help_text }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <div class="d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary btn-lg">Submit Renewal</button>
+            </div>
+        </form>
+
+    </div>
+</div>
+{% endblock %}
